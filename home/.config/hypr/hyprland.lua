@@ -22,3 +22,8 @@ require("modules.animations")
 require("modules.input")
 require("modules.keybinds")
 require("modules.windowrules")
+
+-- nixos: règles de l'avatar Aiko (waifu), générées par nixos-config dans
+-- ~/.config/waifu/hyprland.lua. dofile et pas require : require lit « . » comme
+-- séparateur et casserait « .config ». pcall : rien ne casse si le fichier manque.
+pcall(dofile, (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/waifu/hyprland.lua")
